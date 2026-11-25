@@ -28,8 +28,19 @@ function saveBrand(brand) {
     }
 }
 
+// "Full view" opens the preview in a new tab, which can't see this page's
+// choice if storage is blocked or another tab changed it, so pass it along.
+function updatePreviewLinks(brand) {
+    document.querySelectorAll('.Pen-previewLink').forEach((link) => {
+        const url = new URL(link.href);
+        url.searchParams.set('brand', brand);
+        link.href = url.href;
+    });
+}
+
 function applyBrand(brand) {
     document.documentElement.setAttribute('data-preview-brand', brand);
+    updatePreviewLinks(brand);
     document.querySelectorAll('.Preview-iframe').forEach((iframe) => {
         // An iframe that hasn't started loading has no documentElement yet;
         // it reads data-preview-brand when it does load.
@@ -87,7 +98,11 @@ if (controls) {
 
     window.addEventListener('popstate', syncFromUrl);
     // jquery-pjax only fires jQuery events, which native listeners don't see.
+    // pjax also replaces the full-view links, so refresh those too.
     if (window.jQuery) {
-        window.jQuery(document).on('pjax:end', syncFromUrl);
+        window.jQuery(document).on('pjax:end', () => {
+            syncFromUrl();
+            updatePreviewLinks(current);
+        });
     }
 }
