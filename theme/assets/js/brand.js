@@ -10,21 +10,36 @@ const storageKey = 'protocol-brand';
 const brands = ['mozilla', 'firefox'];
 const controls = document.querySelector('.Header-brand-controls');
 
-if (controls && document.documentElement.classList.contains('has-brand-switch')) {
+function getSavedBrand() {
     const saved = window.localStorage.getItem(storageKey);
-    const current = brands.includes(saved) ? saved : 'mozilla';
-    controls.querySelector(`input[value="${current}"]`).checked = true;
+    return brands.includes(saved) ? saved : 'mozilla';
+}
+
+function applyBrand(brand) {
+    controls.querySelector(`input[value="${brand}"]`).checked = true;
+    document.querySelectorAll('.Preview-iframe').forEach((iframe) => {
+        // An iframe that hasn't started loading has no documentElement yet;
+        // it reads the saved choice when it does load.
+        const root = iframe.contentDocument && iframe.contentDocument.documentElement;
+        if (root) {
+            root.setAttribute('data-brand', brand);
+        }
+    });
+}
+
+if (controls && document.documentElement.classList.contains('has-brand-switch')) {
+    applyBrand(getSavedBrand());
 
     controls.addEventListener('change', (e) => {
-        const brand = e.target.value;
-        window.localStorage.setItem(storageKey, brand);
-        document.querySelectorAll('.Preview-iframe').forEach((iframe) => {
-            // An iframe that hasn't started loading has no documentElement yet;
-            // it reads the saved choice when it does load.
-            const root = iframe.contentDocument && iframe.contentDocument.documentElement;
-            if (root) {
-                root.setAttribute('data-brand', brand);
-            }
-        });
+        window.localStorage.setItem(storageKey, e.target.value);
+        applyBrand(e.target.value);
+    });
+
+    // Fires when another tab changes or clears the saved brand, so this tab's
+    // header and previews follow along.
+    window.addEventListener('storage', (e) => {
+        if (e.key === storageKey || e.key === null) {
+            applyBrand(getSavedBrand());
+        }
     });
 }
