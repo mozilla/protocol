@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@babel/core": "^7.28.0",
-    "@babel/preset-env": "^7.28.0",
+    "@babel/preset-env": "^8.0.7",
     "@fractality/fractality": "^1.9.2",
     "@fractality/mandelbrot": "^1.15.2",
     "@fractality/nunjucks": "^2.5.2",
