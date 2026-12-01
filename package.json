@@ -27,7 +27,7 @@
     "webpack": "npm run lint && webpack --config webpack.docs.static.config.js --mode development && webpack --config webpack.docs.build.config.js --watch --mode development"
   },
   "dependencies": {
-    "@babel/core": "^7.28.0",
+    "@babel/core": "^8.0.10",
     "@babel/preset-env": "^7.28.0",
     "@fractality/fractality": "^1.9.2",
     "@fractality/mandelbrot": "^1.15.2",
