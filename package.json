@@ -11,7 +11,7 @@
     "url": "https://github.com/mozilla/protocol.git"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": "^24.22.1 || >=26.12.1"
   },
   "scripts": {
     "build-docs": "npm ci && npm run lint && webpack --config webpack.docs.static.config.js --mode production && webpack --config webpack.docs.build.config.js --mode production && fractality build && node theme/absolute-404-paths.js",

@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-Protocol is Mozilla's design system, published to npm as `@mozilla-protocol/core`. It is **not an application** — it is a CSS framework + a library of HTML component patterns + a small amount of JavaScript, plus a Fractality-powered (maintained Fractal fork) documentation site that doubles as the development environment. Most work is authoring Sass and Nunjucks templates, not application logic. Node 24 (`.nvmrc`); `engines` requires >=24.
+Protocol is Mozilla's design system, published to npm as `@mozilla-protocol/core`. It is **not an application** — it is a CSS framework + a library of HTML component patterns + a small amount of JavaScript, plus a Fractality-powered (maintained Fractal fork) documentation site that doubles as the development environment. Most work is authoring Sass and Nunjucks templates, not application logic. Node 24 (`.nvmrc`); `engines` requires `^24.22.1 || >=26.12.1`, the floor set by dev tooling (Stylelint 18, selenium-webdriver).
 
 A single component is spread across **three parallel trees**, by file type, that you edit together:
 
