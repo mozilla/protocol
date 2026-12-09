@@ -1,3 +1,5 @@
 <link rel="shortcut icon" href="{{ path(frctl.theme.get('favicon')) }}" type="image/png">
 {% include 'partials/stylesheets.nunj' %}
+{# The brand switch needs localStorage, so only show it (and its header row) when storage works. Runs before paint to avoid a layout shift. #}
+<script>try { localStorage.setItem('protocol-brand-test', '1'); localStorage.removeItem('protocol-brand-test'); document.documentElement.classList.add('has-brand-switch'); } catch (e) {}</script>
 <title>{% if page.title and page.title !== frctl.get('project.title') %}{{ page.title }} | {% endif %}{{ frctl.get('project.title') }}</title>

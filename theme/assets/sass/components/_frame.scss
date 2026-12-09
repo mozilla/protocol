@@ -11,7 +11,7 @@
 
     // Leave room for the brand switch's extra header row on small screens.
     @media all and (max-width: #{$screen-md - 1px}) {
-        .has-js & {
+        .has-brand-switch & {
             height: calc(100% - 64px - #{settings.$header-brand-row-height});
         }
     }
