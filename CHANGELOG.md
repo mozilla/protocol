@@ -117,6 +117,7 @@ Introducing theme variables! CSS variables beginning with `--theme-` will adjust
 
 ## Bug Fixes
 
+* **css:** Keep button icons vertically centered beside wrapped labels (#1119)
 * **css:** at2x mixin doesn't support single keyword values (#751)
 * **css:** Removed duplicate `mzp-a-slide-in-left` and `mzp-a-slide-in-right` `@keyframes` definitions
 

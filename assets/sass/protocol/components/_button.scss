@@ -23,6 +23,12 @@
     text-align: center;
     text-decoration: none !important;  /* stylelint-disable-line declaration-no-important */
 
+    &:has(> .mzp-c-button-icon-start, > .mzp-c-button-icon-end) {
+        align-items: center;
+        display: inline-flex;
+        justify-content: center;
+    }
+
     &::-moz-focus-inner {
         border: 0;
     }
@@ -224,17 +230,16 @@
 
 .mzp-c-button-icon-start,
 .mzp-c-button-icon-end {
-    display: inline-block;
+    flex-shrink: 0;
     font-size: 1em;
     height: 1em;
     line-height: 1em;
-    vertical-align: baseline;
     width: 1em;
 
     img,
     svg {
+        display: block;
         height: 100%;
-        margin-bottom: -0.15em;
         width: 100%;
     }
 }
