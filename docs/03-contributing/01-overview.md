@@ -316,7 +316,7 @@ size; bigger screens get bigger text. These sizing mixins are defined in
 for more about our type scale.
 
 Next we declare the text color using a variable. Protocol has an extensive color
-palette, all assigned to named variables so every occurance of a given color will
+palette, all assigned to named variables so every occurrence of a given color will
 always be the exact same value (`$color-ink-80` is a dark purplish black). You
 can see [our entire color palette](/docs/fundamentals/color) for all the different
 options.
@@ -353,7 +353,7 @@ value since the whole point is that the value can change.
 
 Also avoid misusing a token to fill in a value for something it wasn’t made for.
 For example, the token `$spacing-md` is intended for spacing within or between
-elements. Don’t use it set the height of an image or width of a border or size
+elements. Don’t use it to set the height of an image or width of a border or size
 of a font (unless there’s a very good reason to do so).
 
 (Side note: The `$spacing-*` tokens are smaller units, mostly for interior spacing

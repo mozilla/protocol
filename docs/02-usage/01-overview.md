@@ -29,7 +29,7 @@ navigation and a footer. Other component and layout CSS is bundled as
 `protocol-components.css` for convenience.
 
 However, these pre-compiled CSS files include the _entire_ pattern library, which
-may be a lot more than you need need. We recommend compiling your own styles from
+may be a lot more than you need. We recommend compiling your own styles from
 the source Sass files, also included in the published package. That allows you to
 configure Protocol to include just the styles and components you need for each
 page of your website.

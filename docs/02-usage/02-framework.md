@@ -148,7 +148,7 @@ styles for something that requires only the most very basic layout.
 
 #### Centered text
 
-The `mzp-u-centered` utility class apply `text-align: center;` to an element's
+The `mzp-u-centered` utility class applies `text-align: center;` to an element's
 text content.
 
 ```html

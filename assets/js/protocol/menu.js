@@ -163,7 +163,7 @@ MzpMenu.onClickWide = (e) => {
 
 /**
  * Menu link `click` event handler for small viewports.
- * Toggles the currently selected menu open open/close state.
+ * Toggles the currently selected menu open/close state.
  * @param {Object} e - Event object.
  */
 MzpMenu.onClickSmall = (e) => {
