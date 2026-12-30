@@ -35,6 +35,13 @@ window.MzpDetails.init('.mzp-c-details > h5');
 window.MzpDetails.init('.mzp-c-details > h6');
 ```
 
+### Linking to a section
+
+Give a heading or an element in its content a unique `id`, for example
+`id="shipping"`. A link to `#shipping` opens the containing section and scrolls
+to the target, both when the component loads and when the URL fragment changes.
+Use an explicit ID for links, since generated panel IDs can change with page order.
+
 ### Dependencies
 
 The Details component depends on both the `MzpSupports` and `MzpUtils` libraries for feature detection

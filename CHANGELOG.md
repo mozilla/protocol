@@ -64,6 +64,10 @@ Introducing theme variables! CSS variables beginning with `--theme-` will adjust
 
 ## Component changes
 
+### Details
+
+* Open collapsed sections when a URL fragment links to a heading or its content (#329).
+
 ### Feature Card
 
 * (breaking) Removed the deprecated Feature Card component. Use the [Split](https://protocol.mozilla.org/components/detail/split) component instead.

@@ -4,6 +4,46 @@
 
 const MzpDetails = {};
 let _count = 0;
+const fragmentItems = new WeakMap();
+
+function getControl(details) {
+    // An existing panel ID need not be a valid CSS identifier.
+    const item = fragmentItems.get(details);
+    return item ? item.control : document.querySelector(`[aria-controls=${details.id}]`);
+}
+
+// A fragment can name a heading, its panel or any descendant, including
+// one inside nested panels. Open the outermost panel first.
+function revealFragment() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) {
+        return;
+    }
+
+    let target;
+    try {
+        target = document.getElementById(decodeURIComponent(hash));
+    } catch (error) {
+        if (!(error instanceof URIError)) {
+            throw error;
+        }
+        return;
+    }
+
+    const closed = [];
+    for (let node = target; node; node = node.parentElement) {
+        const item = fragmentItems.get(node);
+        if (item && item.details.classList.contains('is-closed')) {
+            closed.push(item);
+        }
+    }
+    if (closed.length) {
+        closed.reverse().forEach(({ details, options }) => {
+            MzpDetails.open(details.id, options);
+        });
+        target.scrollIntoView();
+    }
+}
 
 MzpDetails.isSupported = () => {
     if (typeof window.MzpSupports !== 'undefined' && typeof window.MzpUtils !== 'undefined') {
@@ -19,8 +59,8 @@ MzpDetails.isSupported = () => {
  * @param {Object} options - configurable options
  */
 MzpDetails.open = (id, options) => {
-    const control = document.querySelector(`[aria-controls=${id}]`);
     const details = document.getElementById(id);
+    const control = getControl(details);
     control.setAttribute('aria-expanded', true);
     details.setAttribute('aria-hidden', false);
     details.classList.remove('is-closed');
@@ -35,8 +75,8 @@ MzpDetails.open = (id, options) => {
  * @param {Object} options - configurable options
  */
 MzpDetails.close = (id, options) => {
-    const control = document.querySelector(`[aria-controls=${id}]`);
     const details = document.getElementById(id);
+    const control = getControl(details);
     control.setAttribute('aria-expanded', false);
     details.setAttribute('aria-hidden', true);
     details.classList.add('is-closed');
@@ -145,6 +185,10 @@ MzpDetails.initItem = (el, selector, options) => {
     // append control element
     summary.appendChild(control);
     summary.classList.add('is-summary');
+
+    const item = { details, control, options };
+    fragmentItems.set(summary, item);
+    fragmentItems.set(details, item);
 };
 
 /**
@@ -163,6 +207,8 @@ MzpDetails.destroyItem = (el) => {
         return;
     }
 
+    fragmentItems.delete(summary);
+    fragmentItems.delete(details);
     parent.classList.remove('is-details');
     details.removeAttribute('aria-hidden');
     details.classList.remove('is-closed');
@@ -199,6 +245,10 @@ MzpDetails.init = (selector, options) => {
     for (let i = 0; i < summaries.length; i++) {
         MzpDetails.initItem(summaries[i], selector, options);
     }
+    if (summaries.length) {
+        window.addEventListener('hashchange', revealFragment);
+        revealFragment();
+    }
 };
 
 /**
@@ -211,6 +261,9 @@ MzpDetails.destroy = (selector, options) => {
     // loop through controls on the page and destroy them one at a time
     for (let i = 0; i < summaries.length; i++) {
         MzpDetails.destroyItem(summaries[i], selector, options);
+    }
+    if (!document.querySelector('.mzp-js-details-wrapper[aria-hidden]')) {
+        window.removeEventListener('hashchange', revealFragment);
     }
 };
 
