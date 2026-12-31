@@ -104,6 +104,70 @@ describe('details.js', function() {
     });
 
 
+    describe('fragment links', function () {
+        const selector = '#test1-details > h3';
+        let originalUrl;
+
+        beforeEach(function () {
+            originalUrl = window.location.href;
+        });
+
+        afterEach(function () {
+            window.history.replaceState(null, '', originalUrl);
+            MzpDetails.destroy('#test1-details h4');
+            MzpDetails.destroy(selector);
+        });
+
+        it('opens the section containing the initial target', function () {
+            const target = document.getElementById('test1-sub-heading-1');
+            spyOn(target, 'scrollIntoView');
+            window.history.replaceState(null, '', '#' + target.id);
+            MzpDetails.init(selector);
+
+            expect(document.querySelector('#test1-heading-1 button').getAttribute('aria-expanded')).toBe('false');
+            expect(document.querySelector('#test1-heading-2 button').getAttribute('aria-expanded')).toBe('true');
+            expect(target.parentElement.getAttribute('aria-hidden')).toBe('false');
+            expect(target.scrollIntoView).toHaveBeenCalledTimes(1);
+        });
+
+        it('opens an existing wrapper by its encoded ID only once', function () {
+            const content = document.querySelector('#test1-heading-1 + p');
+            content.id = '1:more+info';
+            const onDetailsOpen = jasmine.createSpy('open');
+            MzpDetails.init(selector, { onDetailsOpen });
+            window.history.replaceState(null, '', '#' + encodeURIComponent(content.id));
+            window.dispatchEvent(new Event('hashchange'));
+            window.dispatchEvent(new Event('hashchange'));
+
+            expect(content.classList.contains('is-closed')).toBeFalse();
+            expect(onDetailsOpen).toHaveBeenCalledTimes(1);
+            expect(onDetailsOpen).toHaveBeenCalledWith(content);
+            document.querySelector('#test1-heading-1 button').click();
+            expect(content.classList.contains('is-closed')).toBeTrue();
+        });
+
+        it('opens nested panels from the outside in when linking to a heading', function () {
+            const heading = document.getElementById('test1-sub-heading-1');
+            const opened = [];
+            const options = { onDetailsOpen: panel => opened.push(panel) };
+            MzpDetails.init(selector, options);
+            MzpDetails.init('#test1-details h4', options);
+
+            window.history.replaceState(null, '', '#' + heading.id);
+            window.dispatchEvent(new Event('hashchange'));
+            expect(opened).toEqual([heading.parentElement, heading.nextElementSibling]);
+        });
+
+        it('ignores a destroyed section when the fragment changes', function () {
+            const onDetailsOpen = jasmine.createSpy('open');
+            MzpDetails.init(selector, { onDetailsOpen });
+            MzpDetails.destroy(selector);
+            window.history.replaceState(null, '', '#test1-sub-heading-1');
+            window.dispatchEvent(new Event('hashchange'));
+            expect(onDetailsOpen).not.toHaveBeenCalled();
+        });
+    });
+
     describe('open', function () {
 
         it('opens', function() {
