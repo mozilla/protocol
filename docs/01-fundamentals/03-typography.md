@@ -69,7 +69,7 @@ in style and character to Firefox Sharp Sans, the proprietary font used to creat
 logo lockups for Firefox products (**do not use Firefox Sharp Sans as a webfont**).
 
 Use Metropolis for large text like headings. As a general rule, type set in
-Metroplis should stand out. Avoid stacking two sizes of Metropolis one on top of
+Metropolis should stand out. Avoid stacking two sizes of Metropolis one on top of
 the other. Pair headings in Metropolis with subheadings in Inter.
 
 You can declare Metropolis explicitly with the mixin `@include font-firefox;`.

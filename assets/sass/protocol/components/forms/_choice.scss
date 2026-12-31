@@ -5,7 +5,7 @@
 @use '../../includes/lib' as *;
 @use '../../includes/forms';
 
-// I'm collectivly calling radio buttons and checkboxes "choices"
+// I'm collectively calling radio buttons and checkboxes "choices"
 
 // parent wrapper if there are multiple choice elements together
 // optional if you do not want to group your choices
@@ -13,7 +13,7 @@
     // the bottom spacing on these involves maths because the margins don't collapse on fieldsets
     // normally I'd just remove the bottom margin on the :last-child
     // but with inline elements we can't know how many are on the last line to remove the bottom margin
-    // the maths is done with padding instead of margin so there's consistant behaviour no matter what element the class is applied to
+    // the maths is done with padding instead of margin so there's consistent behaviour no matter what element the class is applied to
     // so we strip the margins off
     margin-bottom: 0;
     padding-bottom: forms.$field-v-spacing - forms.$label-v-spacing;
@@ -70,7 +70,7 @@
     }
 
     // IE8 and lower don't support some of this, but they also don't support media queries
-    // also the checked state doesn't print, so exclude special formating from print styles
+    // also the checked state doesn't print, so exclude special formatting from print styles
     @media screen {
         // hide real controls
         &[type='checkbox'],

@@ -113,10 +113,10 @@ and “sm” for small. In this t-shirt scale system, the default should be the 
 ```
 
 Note that when we need multiple Xes we opt for a numeral. This avoids confusion
-or ambuguity in the event we need to reference some extreme size. “5xl” is more
+or ambiguity in the event we need to reference some extreme size. “5xl” is more
 readable than “xxxxxl”.
 
 ### Resources
 
-* [Scalable and Modular Architechture for CSS (SMACSS) - Jonathan Snook](https://smacss.com/book/)
+* [Scalable and Modular Architecture for CSS (SMACSS) - Jonathan Snook](https://smacss.com/book/)
 * [CSS Architecture for Design Systems - Brad Frost](http://bradfrost.com/blog/post/css-architecture-for-design-systems/)

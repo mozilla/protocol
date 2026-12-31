@@ -1,4 +1,4 @@
-A “choice” is either a checkbox or radio button that recieves custom styling when
+A “choice” is either a checkbox or radio button that receives custom styling when
 it appears within an `mzp-c-choices` container.
 
 - Use `mzp-c-choice-control` for both checkboxes and radio buttons.

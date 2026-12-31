@@ -95,7 +95,7 @@ declaration above it.
 * Do not specify units for a zero value.
 * Omit the leading zero in decimal values, e.g. `.75em` not `0.75em`.
 * Include a space after each comma in a comma-separated property list.
-* User lowercase and shorthand hex values, e.g. `#aaa`.
+* Use lowercase and shorthand hex values, e.g. `#aaa`.
 * Always use hex values unless you are declaring rgba.
 * Separate each rule by a blank line.
 * Use `//` for comments (instead of `/* */`).

@@ -50,7 +50,7 @@
     padding: 1px $spacing-sm;
 }
 
-.mzp-c-button.mzp-t-small, // backwards compatability
+.mzp-c-button.mzp-t-small, // backwards compatibility
 .mzp-c-button.mzp-t-md {
     @include font-size(14px);
     padding: $spacing-xs $spacing-sm;
