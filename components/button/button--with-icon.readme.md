@@ -2,6 +2,9 @@ You can add an icon to a button as an inline image enclosed in a `span` with the
 class `mzp-c-button-icon-start` if the icon appears before the text label or
 `mzp-c-button-icon-end` if it appears after the label.
 
+When the label wraps, the icon keeps its size and stays vertically centered
+beside the text.
+
 You can optionally use a standard unicode character or symbol, but be aware not
 all platforms will support all characters. Icon fonts are also an option, with
 all the usual caveats about using webfonts. You can use an emoji but they also
