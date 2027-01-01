@@ -27,11 +27,11 @@
     "webpack": "npm run lint && webpack --config webpack.docs.static.config.js --mode development && webpack --config webpack.docs.build.config.js --watch --mode development"
   },
   "dependencies": {
-    "@babel/core": "^8.1.7",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
-    "@fractality/fractality": "^1.9.2",
+    "@fractality/fractality": "^1.11.0",
     "@fractality/mandelbrot": "^1.15.2",
-    "@fractality/nunjucks": "^2.5.2",
+    "@fractality/nunjucks": "^2.7.0",
     "@mozilla-protocol/assets": "^7.0.2",
     "@mozilla-protocol/tokens": "^7.0.0",
     "babel-loader": "^10.0.0",
@@ -41,10 +41,10 @@
     "css-minimizer-webpack-plugin": "^8.0.0",
     "mini-css-extract-plugin": "^2.9.2",
     "postcss-scss": "^4.0.9",
-    "sass": "^1.108.0",
-    "sass-loader": "^17.1.1",
-    "webpack": "^5.112.2",
-    "webpack-cli": "^7.3.1",
+    "sass": "^1.109.0",
+    "sass-loader": "^17.2.0",
+    "webpack": "^5.114.4",
+    "webpack-cli": "^7.3.4",
     "webpack-remove-empty-scripts": "^1.1.1"
   },
   "devDependencies": {
